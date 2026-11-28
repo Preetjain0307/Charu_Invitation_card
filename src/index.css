@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Ornate antique borders and ornaments */
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #D4AF37 0%, #F5E5C9 50%, #C5A059 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gold-gradient-bg {
+    background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%);
+  }
+
+  .gold-border-gradient {
+    border-image: linear-gradient(to bottom, #D4AF37, #997328, #D4AF37) 1;
+  }
+}
+
+/* 3D Gate Perspective Container */
+.gate-perspective-container {
+  perspective: 1400px;
+  perspective-origin: center center;
+}
+
+.gate-door-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.8s ease;
+}
+
+.gate-door-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transition: transform 1.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.8s ease;
+}
+
+.gate-door-left.open {
+  transform: rotateY(-110deg);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.gate-door-right.open {
+  transform: rotateY(110deg);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .gate-door-left,
+  .gate-door-right {
+    transition: opacity 0.5s ease !important;
+    transform: none !important;
+  }
+  .gate-door-left.open,
+  .gate-door-right.open {
+    opacity: 0 !important;
+    display: none !important;
+  }
+}
+
+/* Ornate Jaali Lattice Patterns */
+.bg-jaali-pattern {
+  background-color: #2F0B16;
+  background-image: radial-gradient(#C5A059 0.75px, transparent 0.75px), radial-gradient(#C5A059 0.75px, #2F0B16 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+.bg-mandala-overlay {
+  background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+}
+
+.bg-parchment-pattern {
+  background-color: #FAF8F5;
+  background-image: 
+    radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(197, 160, 89, 0.05) 1px, #FAF8F5 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
