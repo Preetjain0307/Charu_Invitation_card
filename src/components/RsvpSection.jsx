@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, User, Phone, Users, MessageSquare, AlertCircle } from 'lucide-react';
+import { Send, CheckCircle2, User, Phone, Users, MessageSquare } from 'lucide-react';
 import { RoyalOrnament } from './Ornaments';
 
 export const RsvpSection = ({ rsvp }) => {
@@ -18,53 +18,44 @@ export const RsvpSection = ({ rsvp }) => {
   };
 
   return (
-    <section className="py-12 px-4 max-w-xl mx-auto">
-      <div className="text-center mb-8">
-        <span className="text-[11px] uppercase tracking-[0.25em] text-gold-deep font-cinzel font-semibold">
+    <section className="py-8 px-4 max-w-md mx-auto">
+      <div className="text-center mb-6">
+        <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep font-cinzel font-bold">
           Your Gracious Presence
         </span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-royal-maroon mt-1">
-          RSVP & Celebrations
+        <h2 className="font-serif text-3xl text-royal-maroon mt-0.5">
+          Confirm Your RSVP
         </h2>
-        <div className="flex justify-center mt-2">
-          <RoyalOrnament className="w-28 h-5 text-gold-antique" />
+        <div className="flex justify-center mt-1.5">
+          <RoyalOrnament className="w-24 h-4 text-gold-antique" />
         </div>
       </div>
 
-      <div className="bg-white rounded-3xl border border-gold-antique/35 p-6 sm:p-8 shadow-card-elevated">
+      <div className="bg-white rounded-3xl border-2 border-gold-antique/40 p-6 shadow-card-elevated">
         
-        {/* Placeholder confirmation notice */}
-        <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 mb-6 flex items-start gap-2.5 text-left">
-          <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-900 leading-relaxed">
-            <span className="font-semibold block mb-0.5">RSVP Channel Notice:</span>
-            {rsvp.placeholderNote} Submissions recorded below are preserved in the current browser preview.
-          </div>
-        </div>
-
         {submitted ? (
-          <div className="text-center py-8">
+          <div className="text-center py-6">
             <div className="w-14 h-14 mx-auto rounded-full bg-emerald-50 border border-emerald-300 flex items-center justify-center mb-3">
               <CheckCircle2 className="w-7 h-7 text-emerald-600" />
             </div>
-            <h3 className="font-serif text-2xl text-royal-maroon font-medium mb-1">
+            <h3 className="font-serif text-2xl text-royal-maroon font-bold mb-1">
               Thank You!
             </h3>
             <p className="text-xs text-neutral-600 max-w-xs mx-auto">
-              Your response has been recorded. Once the family confirms their direct coordinator desk, your confirmation will be seamlessly routed.
+              Your confirmation has been received. We look forward to celebrating together with you!
             </p>
             <button
               onClick={() => setSubmitted(false)}
-              className="mt-4 text-xs font-cinzel text-gold-deep hover:underline"
+              className="mt-4 text-xs font-cinzel font-bold text-gold-deep hover:underline"
             >
               Submit another response
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
               <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                Your Full Name *
+                Your Name / Family Name *
               </label>
               <div className="relative">
                 <input
@@ -72,7 +63,7 @@ export const RsvpSection = ({ rsvp }) => {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g. Anand & Family"
+                  placeholder="e.g. Ramesh Shah & Family"
                   className="w-full px-3.5 py-2.5 pl-10 rounded-xl border border-neutral-300 text-xs focus:outline-none focus:border-gold-antique focus:ring-1 focus:ring-gold-antique"
                 />
                 <User className="w-4 h-4 text-neutral-400 absolute left-3.5 top-3" />
@@ -81,7 +72,7 @@ export const RsvpSection = ({ rsvp }) => {
 
             <div>
               <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                Contact Phone / WhatsApp *
+                WhatsApp / Phone Number *
               </label>
               <div className="relative">
                 <input
@@ -123,33 +114,33 @@ export const RsvpSection = ({ rsvp }) => {
                   onChange={(e) => setFormData({ ...formData, attendingEvents: e.target.value })}
                   className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 text-xs focus:outline-none focus:border-gold-antique focus:ring-1 focus:ring-gold-antique bg-white"
                 >
-                  <option value="all">All Celebrations (1-2 Feb)</option>
-                  <option value="carnival">Carnival only</option>
-                  <option value="sangeet">Sangeet only</option>
-                  <option value="wedding">Wedding day only</option>
+                  <option value="all">All Events (1-2 Feb)</option>
+                  <option value="carnival">Carnival</option>
+                  <option value="sangeet">Sangeet</option>
+                  <option value="wedding">Wedding Day</option>
                 </select>
               </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                Warm Blessings or Note for Charu & Dishank
+                Blessings / Message (Optional)
               </label>
               <textarea
                 rows={2}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Share your love and good wishes..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-xs focus:outline-none focus:border-gold-antique focus:ring-1 focus:ring-gold-antique resize-none"
+                placeholder="Send warm wishes to the couple..."
+                className="w-full px-3.5 py-2 rounded-xl border border-neutral-300 text-xs focus:outline-none focus:border-gold-antique focus:ring-1 focus:ring-gold-antique resize-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-gold-metallic via-gold-antique to-gold-deep text-royal-deepMaroon font-sans font-semibold text-xs tracking-wider uppercase shadow-gold-soft hover:shadow-gold-glow active:scale-[0.98] transition-all"
+              className="w-full mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-gold-metallic via-gold-antique to-gold-deep text-royal-deepMaroon font-sans font-bold text-xs tracking-wider uppercase shadow-gold-soft hover:shadow-gold-glow active:scale-[0.98] transition-all"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Confirm Your Presence (RSVP)</span>
+              <span>Confirm RSVP</span>
             </button>
           </form>
         )}

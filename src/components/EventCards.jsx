@@ -1,157 +1,180 @@
 import React from 'react';
-import { Calendar, Clock, MapPin, Sparkles, Shirt, Info, Flame, Heart, Music, Sun } from 'lucide-react';
+import { Calendar, Clock, MapPin, Sparkles, Shirt, Music, Sun, Heart } from 'lucide-react';
 import { MandalaCorner, RoyalOrnament } from './Ornaments';
 
-const getEventIcon = (id) => {
+const getEventTheme = (id) => {
   switch (id) {
     case 'carnival':
-      return <Sun className="w-5 h-5 text-amber-600" />;
+      return {
+        badge: 'bg-amber-100/90 text-amber-900 border-amber-300/60',
+        icon: <Sun className="w-4 h-4 text-amber-600" />,
+        accentBar: 'from-amber-400 via-amber-200 to-transparent',
+        borderGold: 'border-[#DFC69C]',
+        bgCard: 'bg-gradient-to-b from-white via-[#FCFBF8] to-[#FDF8F2]',
+      };
     case 'sangeet':
-      return <Music className="w-5 h-5 text-purple-700" />;
+      return {
+        badge: 'bg-purple-100/90 text-purple-900 border-purple-300/60',
+        icon: <Music className="w-4 h-4 text-purple-700" />,
+        accentBar: 'from-purple-400 via-pink-300 to-transparent',
+        borderGold: 'border-[#D5B8C8]',
+        bgCard: 'bg-gradient-to-b from-white via-[#FAF7FA] to-[#F7F2F6]',
+      };
     case 'wedding':
-      return <Heart className="w-5 h-5 text-rose-700" />;
+      return {
+        badge: 'bg-rose-100/90 text-royal-maroon border-rose-300/70',
+        icon: <Heart className="w-4 h-4 text-rose-700 fill-rose-600/30" />,
+        accentBar: 'from-gold-metallic via-amber-300 to-transparent',
+        borderGold: 'border-[#C5A059]',
+        bgCard: 'bg-gradient-to-b from-white via-[#FAF5EE] to-[#F8EFE4]',
+      };
     default:
-      return <Sparkles className="w-5 h-5 text-gold-metallic" />;
+      return {
+        badge: 'bg-gold-light/40 text-royal-maroon border-gold-antique/40',
+        icon: <Sparkles className="w-4 h-4 text-gold-deep" />,
+        accentBar: 'from-gold-metallic via-gold-light to-transparent',
+        borderGold: 'border-gold-antique/40',
+        bgCard: 'bg-white',
+      };
   }
 };
 
 export const EventCards = ({ events }) => {
   return (
-    <section className="py-12 px-4 max-w-xl mx-auto">
+    <section className="py-8 px-4 max-w-md mx-auto">
       
-      {/* Section Heading */}
-      <div className="text-center mb-10">
-        <span className="text-[11px] uppercase tracking-[0.25em] text-gold-deep font-cinzel font-semibold">
-          Order Of Celebrations
+      {/* Aesthetic Section Title */}
+      <div className="text-center mb-8">
+        <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep font-cinzel font-bold">
+          Celebration Timeline
         </span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-royal-maroon mt-1">
+        <h2 className="font-serif text-3xl text-royal-maroon mt-0.5 tracking-tight">
           Wedding Festivities
         </h2>
-        <div className="flex justify-center mt-2">
-          <RoyalOrnament className="w-28 h-5 text-gold-antique" />
+        <div className="flex justify-center mt-1.5">
+          <RoyalOrnament className="w-24 h-4 text-gold-antique" />
         </div>
       </div>
 
-      {/* Events List */}
-      <div className="space-y-8">
-        {events.map((event, index) => (
-          <article
-            key={event.id}
-            className="relative bg-white rounded-3xl border border-gold-antique/35 p-6 sm:p-7 shadow-card-elevated overflow-hidden transition-all duration-300 hover:border-gold-antique/60"
-          >
-            {/* Corner Decorative Motif */}
-            <div className="absolute top-0 right-0 pointer-events-none transform rotate-90">
-              <MandalaCorner className="w-16 h-16 text-gold-antique/25" />
-            </div>
+      {/* Aesthetic Cards */}
+      <div className="space-y-6">
+        {events.map((event) => {
+          const theme = getEventTheme(event.id);
 
-            {/* Event Header */}
-            <div className="flex items-center justify-between mb-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-light/25 border border-gold-antique/25 text-xs font-cinzel text-royal-maroon font-semibold">
-                {getEventIcon(event.id)}
-                <span>{event.tag}</span>
+          return (
+            <article
+              key={event.id}
+              className={`relative rounded-3xl border-2 ${theme.borderGold} ${theme.bgCard} p-5 sm:p-6 shadow-card-elevated overflow-hidden transition-transform duration-300 active:scale-[0.99]`}
+            >
+              {/* Corner Mandala */}
+              <div className="absolute top-0 right-0 pointer-events-none transform rotate-90 opacity-40">
+                <MandalaCorner className="w-14 h-14 text-gold-antique" />
               </div>
-              <span className="text-xs font-serif italic text-gold-deep">
-                Day {event.id === 'wedding' ? 'Two' : 'One'}
-              </span>
-            </div>
 
-            {/* Event Title & Subtitle */}
-            <h3 className="font-serif text-2xl sm:text-3xl text-royal-maroon font-medium mb-1.5">
-              {event.title}
-            </h3>
-            <p className="text-xs text-neutral-600 mb-5 leading-relaxed font-sans">
-              {event.subtitle}
-            </p>
-
-            {/* Date & Time Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 bg-ivory-parchment rounded-2xl border border-gold-antique/20 mb-5 text-xs">
-              <div className="flex items-center gap-2 text-neutral-700">
-                <Calendar className="w-4 h-4 text-gold-deep shrink-0" />
-                <span className="font-medium">{event.dateFormatted}</span>
+              {/* Tag Header */}
+              <div className="flex items-center justify-between mb-3">
+                <div className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border text-[11px] font-cinzel font-semibold tracking-wide ${theme.badge}`}>
+                  {theme.icon}
+                  <span>{event.tag}</span>
+                </div>
+                <span className="text-[11px] font-serif italic text-gold-deep/80 font-medium">
+                  {event.id === 'wedding' ? 'The Main Event' : 'Day One'}
+                </span>
               </div>
-              
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-gold-deep shrink-0" />
-                {event.isTimeConfirmed === false ? (
-                  <span className="inline-flex items-center gap-1 font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md text-[11px]">
-                    <Info className="w-3 h-3 text-amber-700" />
-                    {event.timeFormatted}
-                  </span>
-                ) : (
-                  <span className="font-semibold text-royal-maroon">{event.timeFormatted}</span>
-                )}
-              </div>
-            </div>
 
-            {/* Venue line */}
-            <div className="flex items-center gap-2 text-xs text-neutral-600 mb-5 pl-1">
-              <MapPin className="w-3.5 h-3.5 text-gold-deep shrink-0" />
-              <span>{event.venueName}, {event.venueCity}</span>
-            </div>
+              {/* Event Name */}
+              <h3 className="font-serif text-2xl sm:text-[26px] text-royal-maroon font-semibold tracking-tight mb-3">
+                {event.title}
+              </h3>
 
-            {/* Attire Guidelines Card */}
-            {event.dressCode && (
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-ivory-50 to-white border border-gold-antique/20 mb-4">
-                <div className="flex items-center gap-1.5 text-xs font-cinzel font-semibold text-royal-maroon mb-2.5">
-                  <Shirt className="w-3.5 h-3.5 text-gold-deep" />
-                  <span>Attire & Dress Code</span>
+              {/* Date & Time Capsule */}
+              <div className="grid grid-cols-2 gap-2 p-3 bg-white/90 backdrop-blur-sm rounded-2xl border border-gold-antique/25 mb-4 shadow-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-full bg-gold-light/40 flex items-center justify-center shrink-0">
+                    <Calendar className="w-3.5 h-3.5 text-royal-maroon" />
+                  </div>
+                  <div>
+                    <span className="text-[9px] uppercase tracking-wider text-neutral-400 block font-cinzel">Date</span>
+                    <span className="text-xs font-semibold text-neutral-800 leading-tight block">
+                      {event.id === 'wedding' ? 'Tue, 2 Feb 2027' : 'Mon, 1 Feb 2027'}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="space-y-1.5 text-xs">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-                    <span className="font-semibold text-neutral-700 min-w-16">Men:</span>
-                    <span className="text-neutral-800">{event.dressCode.men}</span>
+                <div className="flex items-center gap-2 border-l border-gold-antique/20 pl-2">
+                  <div className="w-7 h-7 rounded-full bg-gold-light/40 flex items-center justify-center shrink-0">
+                    <Clock className="w-3.5 h-3.5 text-royal-maroon" />
                   </div>
-                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-                    <span className="font-semibold text-neutral-700 min-w-16">Women:</span>
-                    <span className="text-neutral-800">{event.dressCode.women}</span>
+                  <div>
+                    <span className="text-[9px] uppercase tracking-wider text-neutral-400 block font-cinzel">Timing</span>
+                    <span className="text-xs font-semibold text-neutral-800 leading-tight block">
+                      {event.timeFormatted}
+                    </span>
                   </div>
-                  {event.dressCode.paletteDescription && (
-                    <div className="pt-1 text-[11px] text-neutral-500 italic">
-                      Palette inspiration: {event.dressCode.paletteDescription}
+                </div>
+              </div>
+
+              {/* Attire Dress Code Pill */}
+              {event.dressCode && (
+                <div className="p-3.5 rounded-2xl bg-white/80 border border-gold-antique/20 mb-3">
+                  <div className="flex items-center gap-1.5 text-[11px] font-cinzel font-bold text-royal-maroon mb-2">
+                    <Shirt className="w-3.5 h-3.5 text-gold-deep" />
+                    <span>Attire Guidelines</span>
+                  </div>
+
+                  <div className="space-y-1 text-xs">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-semibold text-neutral-600 text-[11px] min-w-14">Men:</span>
+                      <span className="text-neutral-800 font-medium">{event.dressCode.men}</span>
                     </div>
-                  )}
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-semibold text-neutral-600 text-[11px] min-w-14">Women:</span>
+                      <span className="text-neutral-800 font-medium">{event.dressCode.women}</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Wedding Ceremonies List (Baraat Swagat, Hast Milap, Ashirwad Samaroh) */}
-            {event.ceremonies && (
-              <div className="mt-5 pt-4 border-t border-gold-antique/20">
-                <div className="text-xs font-cinzel font-semibold text-royal-maroon mb-3 flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 text-gold-deep" />
-                  <span>Sacred Wedding Ceremonies</span>
-                </div>
+              {/* Wedding Ceremonies (Baraat Swagat, Hast Milap, Ashirwad Samaroh) */}
+              {event.ceremonies && (
+                <div className="mt-4 pt-3.5 border-t border-gold-antique/25">
+                  <div className="text-[11px] font-cinzel font-bold text-royal-maroon mb-2.5 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-gold-deep" />
+                    <span>Sacred Rituals</span>
+                  </div>
 
-                <div className="space-y-2.5">
-                  {event.ceremonies.map((ceremony, cIdx) => (
-                    <div
-                      key={cIdx}
-                      className="p-3 rounded-xl bg-ivory-parchment/70 border border-gold-antique/15 flex flex-col justify-between"
-                    >
-                      <div className="flex items-baseline justify-between gap-2 mb-1">
-                        <h4 className="font-serif font-semibold text-sm text-royal-maroon">
-                          {ceremony.name}
-                        </h4>
-                        <span className="text-[10px] uppercase tracking-wider font-sans font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/60 shrink-0">
+                  <div className="grid grid-cols-1 gap-2">
+                    {event.ceremonies.map((ceremony, cIdx) => (
+                      <div
+                        key={cIdx}
+                        className="px-3.5 py-2 rounded-xl bg-white/95 border border-gold-antique/20 flex items-center justify-between gap-2 shadow-xs"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold-metallic shrink-0" />
+                          <h4 className="font-serif font-bold text-sm text-royal-maroon">
+                            {ceremony.name}
+                          </h4>
+                        </div>
+                        <span className="text-[10px] uppercase tracking-wider font-cinzel font-medium text-gold-deep bg-gold-light/30 px-2 py-0.5 rounded-full">
                           {ceremony.time}
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-600 leading-snug">
-                        {ceremony.description}
-                      </p>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-                
-                <p className="text-[11px] text-neutral-500 italic mt-3 bg-amber-50/50 p-2 rounded-lg border border-amber-200/40">
-                  * Note: Exact muhurat and ceremony timings are awaiting family confirmation and will be published once finalized.
-                </p>
-              </div>
-            )}
+              )}
 
-          </article>
-        ))}
+              {/* Venue footnote */}
+              <div className="mt-4 pt-2 flex items-center justify-between text-[11px] text-neutral-500 font-sans border-t border-gold-antique/15">
+                <span className="flex items-center gap-1 text-neutral-600">
+                  <MapPin className="w-3 h-3 text-gold-deep" />
+                  {event.venueName}, {event.venueCity}
+                </span>
+              </div>
+
+            </article>
+          );
+        })}
       </div>
     </section>
   );

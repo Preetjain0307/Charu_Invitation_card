@@ -6,17 +6,13 @@ import { EventCards } from './components/EventCards';
 import { VenueSection } from './components/VenueSection';
 import { RsvpSection } from './components/RsvpSection';
 import { ClosingShare } from './components/ClosingShare';
-import { PendingItemsBanner } from './components/PendingItemsBanner';
 
 export default function App() {
   const [gateOpen, setGateOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-ivory text-neutral-800 flex flex-col font-sans relative selection:bg-gold-light selection:text-royal-maroon">
+    <div className="min-h-screen bg-[#FBF9F5] text-neutral-800 flex flex-col font-sans relative selection:bg-gold-light selection:text-royal-maroon antialiased">
       
-      {/* Pending Items Banner (Displays unconfirmed family details clearly) */}
-      <PendingItemsBanner pendingItems={weddingData.pendingConfirmations} />
-
       {/* Ornate Gate 3D Opening Experience */}
       <OrnateGate
         isOpen={gateOpen}
@@ -24,9 +20,10 @@ export default function App() {
         onSkip={() => setGateOpen(true)}
       />
 
-      {/* Main Single-Page Invitation (Mobile-First) */}
-      <main className="flex-1 w-full max-w-xl mx-auto bg-ivory-parchment shadow-2xl relative">
-        {/* Hero Section with Ganpati, Couple Names, Date, Live Countdown */}
+      {/* Main Single-Page Invitation (Mobile-First Luxury Container) */}
+      <main className="flex-1 w-full max-w-md mx-auto bg-[#FAF7F2] shadow-2xl relative border-x border-[#EADFCF]/60">
+        
+        {/* Hero Section */}
         <Hero
           targetDate={weddingData.targetDate}
           displayDates={weddingData.displayDates}
