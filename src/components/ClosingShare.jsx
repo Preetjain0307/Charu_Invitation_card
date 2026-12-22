@@ -5,13 +5,13 @@ import { RoyalOrnament } from './Ornaments';
 export const ClosingShare = ({ couple, venue, displayDates }) => {
   const [copied, setCopied] = useState(false);
 
-  const shareText = `You are cordially invited to celebrate the wedding of Charu & Dishank on ${displayDates} at ${venue.name}, ${venue.city}!`;
+  const shareText = `You are cordially invited to celebrate the wedding of Charu & Dishank Ji on ${displayDates} at ${venue.name}, ${venue.city}!`;
 
   const handleShare = async () => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Charu & Dishank — Wedding Invitation',
+          title: 'Charu & Dishank Ji — Wedding Invitation',
           text: shareText,
           url: window.location.href
         });
@@ -52,7 +52,7 @@ export const ClosingShare = ({ couple, venue, displayDates }) => {
         </h3>
         
         <p className="text-xs text-gold-antique/90 font-cinzel tracking-wider uppercase mb-3">
-          From the Family of Charu & Dishank
+          From the Family of Charu & Dishank Ji
         </p>
 
         <p className="text-xs text-ivory/70 max-w-sm mx-auto leading-relaxed mb-6 font-sans">

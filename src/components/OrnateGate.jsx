@@ -103,7 +103,7 @@ export const OrnateGate = ({ onOpen, isOpen, onSkip }) => {
             </div>
 
             <h1 className="font-serif text-3xl sm:text-4xl text-ivory tracking-wide mb-1">
-              Charu <span className="text-gold-metallic font-light">&</span> Dishank
+              Charu <span className="text-gold-metallic font-light">&</span> Dishank Ji
             </h1>
 
             <p className="font-cinzel text-xs text-gold-antique tracking-widest uppercase mb-5">

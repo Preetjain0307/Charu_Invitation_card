@@ -77,7 +77,7 @@ export const RoyalHero = ({ targetDate }) => {
         </p>
 
         <h1 className="font-serif italic text-[54px] sm:text-[62px] text-royal-maroon font-normal tracking-wide leading-none drop-shadow-xs">
-          Dishank
+          Dishank Ji
         </h1>
 
         <div className="flex justify-center mt-4">

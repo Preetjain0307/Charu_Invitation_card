@@ -68,7 +68,7 @@ export const Hero = ({ targetDate, displayDates, venue }) => {
             <div className="h-px w-12 bg-gradient-to-l from-transparent via-gold-antique to-gold-antique" />
           </div>
           <h1 className="font-serif text-5xl sm:text-6xl text-royal-maroon font-normal tracking-tight">
-            Dishank
+            Dishank Ji
           </h1>
         </div>
 

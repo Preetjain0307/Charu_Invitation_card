@@ -1,164 +1,189 @@
-/**
- * Single source of truth for Charu & Dishank's Wedding Invitation
- * All texts, dates, attire guidelines, ceremony elements, and confirmation notes.
- */
+import { mediaConfig } from './mediaConfig';
 
+/**
+ * Exact Wedding Patrika Data for Charu & Dishank Ji
+ * All names, spellings, invocations, dates, and contacts preserved verbatim from the 6-page Patrika.
+ */
 export const weddingData = {
   couple: {
     bride: {
-      firstName: "Charu",
-      fullName: "Charu",
-      familyTitle: "Daughter of",
-      parents: "Mrs. & Mr. Family Name", // Pending confirmation from family
-      status: "unconfirmed_family_names"
+      firstName: 'Charu',
+      fullName: 'Charu',
+      grandParents: 'Late Parudevi Jorawarmalji Taprani',
+      parents: 'Smt. Sangeeta Bharat Taprani',
     },
     groom: {
-      firstName: "Dishank",
-      fullName: "Dishank",
-      familyTitle: "Son of",
-      parents: "Mrs. & Mr. Family Name", // Pending confirmation from family
-      status: "unconfirmed_family_names"
+      firstName: 'Dishank Ji',
+      fullName: 'Dishank Ji',
+      grandParents: 'Pankhuben Ratanchandji Mehta',
+      parents: 'Smt. Anita Mahendraji Mehta',
     },
-    hashtag: "#CharuWedsDishank",
-    blessing: "॥ श्री गणेशाय नमः ॥",
-    subBlessing: "With the divine blessings of Almighty & our beloved elders",
-    invitationNote: "cordially invite you to celebrate the joyous wedding celebration of their beloved children"
+    displayTitle: 'Charu & Dishank Ji',
+    hashtag: '#CharuWedsDishank',
   },
 
-  // Main countdown target: Wedding Day - 2 February 2027
-  targetDate: "2027-02-02T00:00:00",
-  displayDates: "1st & 2nd February 2027",
+  weddingDateDisplay: '2 February 2027',
+  weddingDayDate: 'Tuesday, 2nd February 2027',
+  displayDates: '1st & 2nd February 2027',
 
-  // 3 Primary Events specified in the invitation
-  events: [
-    {
-      id: "carnival",
-      title: "Carnival",
-      subtitle: "Sun-drenched festivities, laughter, games & joyous melodies",
-      dateFormatted: "Monday, 1 February 2027",
-      timeFormatted: "2:00 PM onwards",
-      venueName: "Prakash Farm House",
-      venueCity: "Takhatgarh, Rajasthan",
-      dressCode: {
-        men: "Jacket or Short Kurta",
-        women: "Co-ords or Indo-Western in pastel colours",
-        paletteDescription: "Pastel yellows, mint, soft peach, lilac & blush"
-      },
-      icon: "Sun",
-      colorAccent: "from-amber-600/20 to-orange-500/10",
-      borderAccent: "border-amber-500/30",
-      tag: "Day Celebration"
-    },
-    {
-      id: "sangeet",
-      title: "Sangeet with DJ",
-      subtitle: "An enchanting evening of music, dance, glamour & celebration",
-      dateFormatted: "Monday, 1 February 2027",
-      timeFormatted: "7:00 PM onwards",
-      venueName: "Prakash Farm House",
-      venueCity: "Takhatgarh, Rajasthan",
-      dressCode: {
-        men: "Indo-Western",
-        women: "Drape or Saree",
-        paletteDescription: "Glamorous jewel tones, metallics, royal midnight & shimmering silk"
-      },
-      icon: "Music",
-      colorAccent: "from-purple-900/25 to-pink-900/15",
-      borderAccent: "border-purple-400/35",
-      tag: "Musical Evening"
-    },
-    {
-      id: "wedding",
-      title: "The Wedding Celebration",
-      subtitle: "Sacred vows, auspicious rituals & the divine union of two souls",
-      dateFormatted: "Tuesday, 2 February 2027",
-      // Timing rule: The invitation does not state ceremony timings. Show "Timing to be confirmed" - NEVER invent.
-      timeFormatted: "Timing to be confirmed",
-      isTimeConfirmed: false,
-      venueName: "Prakash Farm House",
-      venueCity: "Takhatgarh, Rajasthan",
-      dressCode: {
-        men: "Royal Traditional / Sherwani / Kurta",
-        women: "Traditional Lehengas / Sarees in Royal Colours",
-        paletteDescription: "Auspicious red, gold, emerald, ivory & royal hues"
-      },
-      icon: "HeartHandshake",
-      colorAccent: "from-rose-950/30 to-amber-900/20",
-      borderAccent: "border-gold-antique",
-      tag: "Subh Vivah",
-      ceremonies: [
-        {
-          name: "Baraat Swagat",
-          description: "Grand royal welcome of the groom and his procession with traditional dhol & hospitality",
-          time: "Timing to be confirmed"
-        },
-        {
-          name: "Hast Milap",
-          description: "The sacred union of hands, panigrahana, and holy pheras around the eternal fire",
-          time: "Timing to be confirmed"
-        },
-        {
-          name: "Ashirwad Samaroh",
-          description: "Blessings from elders, warm family felicitations, dinner & heartfelt memories",
-          time: "Timing to be confirmed"
-        }
-      ]
-    }
-  ],
-
-  // Venue information
   venue: {
-    name: "Prakash Farm House",
-    city: "Takhatgarh",
-    district: "Pali District",
-    state: "Rajasthan, India",
-    addressPlaceholder: "Prakash Farm House, Takhatgarh, Rajasthan",
-    // Marked as placeholder until family provides exact Google Maps link
-    mapUrl: "https://maps.google.com/?q=Takhatgarh+Rajasthan+India",
-    isLocationConfirmed: false,
-    confirmationNote: "Exact Google Maps pin and driving directions will be updated once confirmed by the host family."
+    name: 'Prakash Farm House',
+    city: 'Takhatgarh',
+    fullAddress: 'Prakash Farm House, Takhatgarh',
+    mapUrl: 'https://maps.google.com/?q=Prakash+Farm+House+Takhatgarh+Rajasthan',
   },
 
-  // RSVP details
-  rsvp: {
-    status: "placeholder",
-    isDestinationConfirmed: false,
-    placeholderNote: "RSVP contact numbers and WhatsApp confirmation destinations will be updated upon family confirmation.",
-    suggestedDeadlines: "Kindly confirm your gracious presence by 15 January 2027",
-    contacts: [
-      {
-        role: "Family Host Coordination",
-        name: "Host Family Coordinator",
-        phone: "+91 98XXX XXXXX (To be updated)"
-      }
-    ]
+  nimantrak: {
+    heading: 'निमंत्रकः',
+    name: 'श्री जोरावरमलजी गलालजी टापराणी',
+    place: 'रेवदर (भायंदर)',
   },
 
-  // Items explicitly requiring host confirmation as per project guidelines
-  pendingConfirmations: [
-    {
-      id: "wedding_timings",
-      label: "Wedding Ceremony Timings",
-      status: "Pending confirmation from family",
-      detail: "Timings for Baraat Swagat, Hast Milap, and Ashirwad Samaroh are currently marked as 'Timing to be confirmed'."
+  formalInvitation: {
+    invocations: [
+      '॥ श्री शांतिनाथाय नमः ॥',
+      '॥ श्री आदिनाथाय नमः ॥',
+      '॥ श्री पार्श्वनाथाय नमः ॥',
+    ],
+    salutation: 'श्रीमान् मान्यवर,',
+    intro: 'मंगलमय भगवान की असीम कृपा से हमारे यहाँ',
+    heading: '॥ का शुभ विवाह ॥',
+    closing:
+      'के शुभ दिन निश्चित हुआ है। अतः इस शुभ अवसर पर आप सपरिवार पधारकर नव-दंपती को आशीर्वाद प्रदान कर हमें अनुगृहीत करें।',
+  },
+
+  events: {
+    carnival: {
+      id: 'carnival',
+      title: 'Carnival',
+      date: '1 February 2027',
+      time: '2 PM onwards',
+      venue: 'Prakash Farm House, Takhatgarh',
+      dressCode: {
+        men: 'Jacket / Short Kurta',
+        women: 'Co-ords / Indo-western (Pastel Colours)',
+      },
+      highlights: [
+        {
+          id: 'haldi-pool',
+          title: 'Lotus-Pool Haldi',
+          description:
+            'Couple seated opposite each other in a decorative lotus-shaped shallow pool, playfully applying Haldi.',
+        },
+        {
+          id: 'ring-game',
+          title: 'Flower-Petal Ring Hunt',
+          description:
+            'Joyful ring-finding game in flower-petal-covered water amidst cheers and laughter.',
+        },
+        {
+          id: 'carnival-games',
+          title: 'Carnival & Ferris Wheel',
+          description:
+            'Couple dancing at the sunlit carnival with festive lights, games, and Ferris wheel.',
+        },
+      ],
+      media: mediaConfig.carnival,
     },
-    {
-      id: "exact_map_pin",
-      label: "Exact Venue Location Pin",
-      status: "Pending confirmation from family",
-      detail: "Currently pointing to general Takhatgarh, Rajasthan. Exact Prakash Farm House coordinates to be linked."
+
+    sangeet: {
+      id: 'sangeet',
+      title: 'Sangeet with DJ',
+      date: '1 February 2027',
+      time: '7 PM onwards',
+      venue: 'Prakash Farm House, Takhatgarh',
+      dressCode: {
+        men: 'Indo-western',
+        women: 'Drape / Saree',
+      },
+      media: mediaConfig.sangeet,
     },
-    {
-      id: "family_names",
-      label: "Parents & Grandparents Full Names & Spellings",
-      status: "Pending confirmation from family",
-      detail: "Formal invitation lines and elder blessings awaiting finalized family directory."
+
+    wedding: {
+      id: 'wedding',
+      title: 'Shubh Vivah',
+      date: '2 February 2027',
+      dayDate: 'Tuesday, 2nd February 2027',
+      venue: 'Prakash Farm House, Takhatgarh',
+      media: mediaConfig.weddingPheras,
     },
-    {
-      id: "rsvp_destination",
-      label: "RSVP Submission Channel",
-      status: "Pending confirmation from family",
-      detail: "Awaiting family's preferred WhatsApp numbers, Google Sheet, or email address for guest confirmations."
-    }
-  ]
+
+    manglik: {
+      id: 'manglik',
+      invocations: [
+        '॥ श्री गणेशाय नमः ॥',
+        '॥ श्री अंबिकामाताय नमः ॥',
+        '॥ श्री नाकोड़ा भेरुजी नमः ॥',
+      ],
+      salutation: 'मान्यवर,',
+      intro:
+        'परमपिता परमात्मा की परम कृपा से इस आनंदमय बेला का आगमन हुआ है।',
+      brideLine:
+        'के मंगलमय परिणय पर आप सपरिवार पधारकर वधू को स्नेहिल शुभाशीर्वाद प्रदान कर हमें अनुगृहीत करें।',
+      heading: '॥ मांगलिक कार्यक्रम ॥',
+      dateHindi: 'दि. 2 फरवरी',
+      baratCeremonyHindi: 'बारात स्वागत',
+      baratTimeHindi: 'सुबह 11:00 बजे',
+      ceremonyHindi: 'हस्त मिलाप',
+      timeHindi: 'सुबह 11:30 बजे',
+      venueHeading: '॥ शुभ स्थल ॥',
+      venueName: 'Prakash Farm House',
+      venueCity: '(Takhatgarh)',
+      contactHeading: '॥ संपर्क ॥',
+      contacts: [
+        { name: 'Mafatlal Taprani', phones: ['9969545350'] },
+        { name: 'Bharat Taprani', phones: ['8619572202', '7498489887'] },
+      ],
+    },
+  },
+
+  familyPatrika: {
+    divyaAshish: {
+      heading: '॥ दिव्य आशिष ॥',
+      members: [
+        'स्व. गलालजी जगाजी',
+        'स्व. मगीबाई गलालजी',
+        'स्व. कनकाबेन तेजमलजी',
+        'स्व. जोरावरमलजी गलालजी',
+        'स्व. पारुदेवी जोरावरमलजी',
+        'स्व. गेनमलजी गलालजी',
+        'स्व. पुखराजजी गलालजी',
+        'स्व. उर्मिलादेवी चुनीलालजी',
+      ],
+    },
+    darshanabhilashi: {
+      heading: '॥ दर्शनाभिलाषी ॥',
+      text: 'चुन्नीलाल, रमणलाल, मफतलाल, भरत, शशिकांत, निकेश, अतुल, विपुल, अंकित, प्रवीण, अंकुर, निलेश, समस्त टापराणी परिवार',
+    },
+    visheshPrarthi: {
+      heading: '॥ विशेष प्रार्थी ॥',
+      text: 'इन्द्रादेवी, जवीदेवी, कमलादेवी, मीनाक्षी, संगीता, भानु, मोनिका, शिल्पा, नीलम, टीना, करिश्मा, विनल, अपेक्षा',
+    },
+    snehashish: {
+      heading: '॥ स्नेहाशीष ॥',
+      members: [
+        'नयना विपुलजी',
+        'भाविका संकेतजी',
+        'दर्शिका मेहुलजी',
+        'रिया दीपकजी',
+        'ट्विंकल क्रतिकजी',
+      ],
+    },
+    aagrahAamantran: {
+      heading: '॥ आग्रह युक्त आमंत्रण ॥',
+      text: 'अविन, काजल, सोहन, प्राची, सुजल, मोक्षित, यक्षित, दिव्य, प्रिशा, हीत, रियान, तनिष्का, ध्वीन, युग, आर्यांश, शैलीना, पाहि, एकांश',
+    },
+    swagat: {
+      heading: '॥ हम भी करेंगे आपका स्वागत ॥',
+      text: 'कायरा, आहान, जिवेन, मेहान, पेहेर',
+    },
+  },
+
+  finalMessage: {
+    headline: 'Two Souls, One Eternal Journey',
+    quote:
+      'Your presence, prayers, and warm blessings mean the world to us as we begin our forever together.',
+    signature: 'Charu & Dishank Ji',
+    media: mediaConfig.finalSunset,
+  },
 };

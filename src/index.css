@@ -5,26 +5,95 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background-color: #F3E8D6;
+    color: #4B3619;
   }
 
-  /* Ornate antique borders and ornaments */
-  .gold-gradient-text {
-    background: linear-gradient(135deg, #D4AF37 0%, #F5E5C9 50%, #C5A059 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .gold-gradient-bg {
-    background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%);
-  }
-
-  .gold-border-gradient {
-    border-image: linear-gradient(to bottom, #D4AF37, #997328, #D4AF37) 1;
+  body {
+    overflow-x: hidden;
   }
 }
 
-/* 3D Gate Perspective Container */
+.font-script {
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+}
+
+.font-hindi {
+  font-family: 'Noto Sans Devanagari', 'Cormorant Garamond', sans-serif;
+}
+
+/* Warm Cream, Champagne & Blush-Rose Patrika Background */
+.bg-patrika-paper {
+  background-color: #FAF5EC;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(230, 190, 106, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 82% 38%, rgba(232, 180, 184, 0.12) 0%, transparent 44%),
+    radial-gradient(circle at 25% 74%, rgba(212, 175, 55, 0.08) 0%, transparent 48%),
+    linear-gradient(180deg, #FDF9F2 0%, #FAF4E9 48%, #F6EDE0 100%);
+}
+
+/* Luxury Double-Framed Patrika Card Surface */
+.patrika-royal-card {
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.97) 0%, rgba(252, 246, 236, 0.96) 100%);
+  border: 1px solid rgba(182, 137, 56, 0.42);
+  box-shadow:
+    0 18px 44px -10px rgba(92, 64, 24, 0.13),
+    0 4px 14px -2px rgba(197, 155, 73, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Patrika Antique Gold Text */
+.text-patrika-gold {
+  color: #8E6425;
+}
+
+.patrika-gold-gradient {
+  color: #6B450F;
+  background: linear-gradient(
+    110deg,
+    #5C3A0B 15%,
+    #8E6425 36%,
+    #E6BE6A 50%,
+    #8E6425 64%,
+    #5C3A0B 85%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 232, 0.95)) drop-shadow(0 2px 12px rgba(212, 175, 55, 0.35));
+  animation: patrikaShine 4s linear infinite;
+}
+
+@keyframes patrikaShine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patrika-gold-gradient {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: #6B450F;
+  }
+}
+
+.text-patrika-brown {
+  color: #5C4018;
+}
+
+/* Olive/Sage Dress Code Ribbon matching Patrika Page 3 */
+.dress-code-ribbon {
+  background: linear-gradient(90deg, rgba(168, 179, 134, 0.82) 0%, rgba(189, 199, 158, 0.95) 50%, rgba(168, 179, 134, 0.82) 100%);
+  border-top: 1px solid rgba(142, 100, 37, 0.45);
+  border-bottom: 1px solid rgba(142, 100, 37, 0.45);
+}
+
+/* 3D Gate Perspective for Opening */
 .gate-perspective-container {
   perspective: 1400px;
   perspective-origin: center center;
@@ -33,58 +102,39 @@
 .gate-door-left {
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform 1.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.8s ease;
+  transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 2s ease;
 }
 
 .gate-door-right {
   transform-origin: right center;
   transform-style: preserve-3d;
-  transition: transform 1.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.8s ease;
+  transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 2s ease;
 }
 
 .gate-door-left.open {
   transform: rotateY(-110deg);
-  opacity: 0.15;
+  opacity: 0;
   pointer-events: none;
 }
 
 .gate-door-right.open {
   transform: rotateY(110deg);
-  opacity: 0.15;
+  opacity: 0;
   pointer-events: none;
 }
 
-/* Reduced motion preference */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gate-door-left,
   .gate-door-right {
-    transition: opacity 0.5s ease !important;
+    transition: opacity 0.4s ease !important;
     transform: none !important;
   }
-  .gate-door-left.open,
-  .gate-door-right.open {
-    opacity: 0 !important;
-    display: none !important;
-  }
-}
-
-/* Ornate Jaali Lattice Patterns */
-.bg-jaali-pattern {
-  background-color: #2F0B16;
-  background-image: radial-gradient(#C5A059 0.75px, transparent 0.75px), radial-gradient(#C5A059 0.75px, #2F0B16 0.75px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
-}
-
-.bg-mandala-overlay {
-  background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
-}
-
-.bg-parchment-pattern {
-  background-color: #FAF8F5;
-  background-image: 
-    radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0),
-    radial-gradient(rgba(197, 160, 89, 0.05) 1px, #FAF8F5 1px);
-  background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
 }
